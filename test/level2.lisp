@@ -683,11 +683,11 @@
             (guard (list shader name type value)
                    (string-equal (symbol-name shader) "shader"))))
 
-;; on clisp, fixnum is not recognized as an instance of built-in-class
+;; CLISP reports a slot offset conflict when matching GENERIC-FUNCTION slots.
 #-clisp
 (progn
 (defgeneric plus (a b))
-(defmethod plus ((a fixnum) (b fixnum))
+(defmethod plus ((a integer) (b integer))
   (+ a b))
 
 (test (issue-24 :compile-at :run-time)

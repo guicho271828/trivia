@@ -6,7 +6,8 @@
                         "trivia.ppcre"
                         "trivia.quasiquote"
                         "trivia.cffi"
-                        "trivia.fset"
+                        ;; 17 Dec 26: FSet has no locking backend for Miser.
+                        (:feature (:not :miser) "trivia.fset")
                         "optima")
   :pathname "test/"
   :components ((:file "base")
@@ -16,6 +17,6 @@
                (:file "ppcre")
                (:file "quasiquote")
                (:file "cffi")
-               (:file "fset"))
+               (:file "fset" :if-feature (:not :miser)))
   :serial t
   :perform (test-op (o c) (eval (read-from-string "(5am:run! :trivia)"))))
